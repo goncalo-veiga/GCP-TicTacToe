@@ -42,6 +42,6 @@ Connection to the running application is done through the external IP of the bal
 
 ## Authors and acknowledgment
 Show your appreciation to those who have contributed to the project.
-Luis Dias 98557
-Gonçalo Veiga 96738
-Tiago Dinis 98970
+Luis Dias, 
+Gonçalo Veiga, 
+Tiago Dinis 
