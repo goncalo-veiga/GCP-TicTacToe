@@ -1,0 +1,39 @@
+# file: gcphosts
+# for GCP tenant hosts file
+
+# Modify the line with the ansible_host for the public IP address of your Tenant
+# For that, un-comment the following line before running instances configuration
+balancer    ansible_host=34.65.175.14 ansible_user=ubuntu ansible_connection=ssh
+sv1          ansible_host=34.65.39.12 ansible_user=ubuntu ansible_connection=ssh
+db1          ansible_host=34.65.176.233 ansible_user=ubuntu ansible_connection=ssh
+web1        ansible_host=34.65.229.117 ansible_user=ubuntu ansible_connection=ssh
+web2        ansible_host=34.65.41.53 ansible_user=ubuntu ansible_connection=ssh
+#web3        ansible_host=34.147.239.46 ansible_user=ubuntu ansible_connection=ssh
+#web4        ansible_host=XX.XX.XX.XX ansible_user=ubuntu ansible_connection=ssh
+
+# The local deployment host VM
+[osmgmt]
+localhost           ansible_connection=local
+
+# Contains the web servers
+[web]
+web1
+web2
+#web3
+#web4
+
+[loadbal]
+balancer
+
+[servers]
+sv1
+
+[databases]
+db1
+
+[targets]
+balancer
+web1
+web2
+sv1
+db1

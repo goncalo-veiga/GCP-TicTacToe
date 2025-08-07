@@ -1,0 +1,25 @@
+---
+# Ansible playbook with just the loadbalancer configuration
+
+
+- hosts: web
+  gather_facts: true
+  remote_user: ubuntu
+  become: yes
+  become_method: sudo
+
+  tasks:
+    - name: Install npm packages
+      ansible.builtin.command:
+        cmd: "npm i"
+      args:
+        chdir: /home/goncalo_veiga/client
+      environment:
+        PATH: "{{ ansible_env.PATH }}"
+
+    - name: Start Node.js application
+      ansible.builtin.command:
+        cmd: "npm start"
+      args:
+        chdir: /home/goncalo_veiga/client
+

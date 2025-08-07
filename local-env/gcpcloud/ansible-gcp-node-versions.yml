@@ -1,0 +1,57 @@
+---
+# Ansible play to check node.js and npm versions
+# Server Play
+- hosts: servers
+  gather_facts: True
+  remote_user: ubuntu
+  become: yes
+  become_method: sudo
+
+  tasks:
+    - name: Check Node.js version
+      command: node --version
+      register: node_version_result
+      changed_when: false
+      failed_when: false
+    - name: Display Node.js version
+      debug:
+        var: node_version_result.stdout
+    
+    - name: Check NPM version
+      command: npm --version
+      register: npm_version_result
+      changed_when: false
+      failed_when: false
+    - name: Display NPM version
+      debug:
+        var: npm_version_result.stdout
+    
+# Web Play
+- hosts: web
+  gather_facts: True
+  remote_user: ubuntu
+  become: yes
+  become_method: sudo
+
+  tasks:
+    - name: Check Node.js version
+      command: node --version
+      register: node_version_result
+      changed_when: false
+      failed_when: false
+
+    - name: Display Node.js version
+      debug:
+        var: node_version_result.stdout
+    
+    - name: Check NPM version
+      command: npm --version
+      register: npm_version_result
+      changed_when: false
+      failed_when: false
+
+    - name: Display NPM version
+      debug:
+        var: npm_version_result.stdout
+    
+  

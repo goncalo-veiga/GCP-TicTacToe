@@ -1,0 +1,25 @@
+---
+# Ansible playbook with just the loadbalancer configuration
+
+
+- hosts: server
+  gather_facts: true
+  remote_user: ubuntu
+  become: yes
+  become_method: sudo
+
+  tasks:
+    - name: Install npm packages
+      ansible.builtin.command:
+        cmd: "npm i express socket.io mysql2"
+      args:
+        chdir: /home/goncalo_veiga/server
+      environment:
+        PATH: "{{ ansible_env.PATH }}"
+
+    - name: Start Node.js application
+      ansible.builtin.command:
+        cmd: "node index.js"
+      args:
+        chdir: /home/goncalo_veiga/server
+
